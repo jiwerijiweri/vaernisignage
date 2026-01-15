@@ -1,0 +1,392 @@
+.menu-tab {
+    width: 220px;
+    height: 100vh;
+    background: linear-gradient(180deg, #f20000 0%, #c00000 100%);
+    position: fixed;
+    top: 0;
+    left: 0;
+    box-shadow: 2px 0 15px rgba(0,0,0,0.1);
+    z-index: 1000; /* Added z-index */
+}
+
+.menu-tab ul {
+    list-style: none;
+    margin: 0;
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu-tab li {
+    margin: 0 10px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.menu-tab li:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateX(5px);
+}
+
+.menu-tab a {
+    display: flex;
+    align-items: center;
+    color: white;
+    padding: 14px 16px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.menu-tab a:hover {
+    background: none;
+}
+
+.menu-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 12px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.menu-link.active {
+    background-color: #007bff;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0,123,255,0.3);
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    margin-left: 220px;
+    padding: 30px 40px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f8f9fa;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: calc(100% - 220px); /* Added to prevent overflow */
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: #333;
+    font-weight: 700;
+    text-align: center;
+    background: linear-gradient(135deg, #333, #555);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text; /* Added for Firefox support */
+    position: absolute;
+    top: 30px;
+    left: 0;
+    right: 0;
+    width: 100%;
+}
+
+/* Enhanced Table Styles */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    font-size: 15px;
+    text-align: left;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.data-table th, .data-table td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.data-table thead {
+    background: linear-gradient(135deg, #f20000, #c00000);
+    color: white;
+}
+
+.data-table th {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+.data-table tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+.data-table tr:hover {
+    background-color: #f1f3f4;
+    transform: translateY(-1px);
+    transition: all 0.2s ease;
+}
+
+/* Enhanced Button Styles */
+.panaflex-btn, .tarp-btn {
+    padding: 20px 35px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #f20000, #c00000);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-shadow: 0 6px 20px rgba(242, 0, 0, 0.4);
+    width: 320px;
+    height: 70px;
+    position: relative;
+    overflow: hidden;
+}
+
+.panaflex-btn::before, .tarp-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+}
+
+.panaflex-btn:hover::before, .tarp-btn:hover::before {
+    left: 100%;
+}
+
+.panaflex-btn:hover, .tarp-btn:hover {
+    background: linear-gradient(135deg, #c00000, #a00000);
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(242, 0, 0, 0.5);
+}
+
+.panaflex-btn:active, .tarp-btn:active {
+    transform: translateY(-2px) scale(1.02);
+}
+
+.panaflex-btn {
+    margin: 20px;
+}
+
+.tarp-btn {
+    margin: 20px;
+}
+
+/* Button container for better positioning */
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+/* Content wrapper for main content area */
+.content-wrapper {
+    width: 100%;
+    max-width: 1200px;
+    text-align: center;
+    position: relative;
+    padding-top: 100px; /* Added padding to make space for the fixed heading */
+}
+
+/* Fallback for browsers that don't support gradient text */
+@media not all and (min-resolution:.001dpcm) {
+    @supports (-webkit-appearance:none) {
+        h2 {
+            background: none;
+            -webkit-text-fill-color: #333;
+            color: #333;
+        }
+    }
+}
+
+/* Enhanced Responsive adjustments */
+@media (max-width: 768px) {
+    .menu-tab {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+        display: block; /* Changed from flex to block for better mobile layout */
+    }
+    
+    .button-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        margin-top: 30px;
+    }
+    
+    .panaflex-btn, .tarp-btn {
+        width: 280px;
+        height: 65px;
+        font-size: 1.2rem;
+        margin: 10px; /* Reduced margin for mobile */
+    }
+    
+    h2 {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+        position: relative;
+        top: 0;
+    }
+    
+    .data-table {
+        font-size: 14px;
+        margin: 15px 0;
+    }
+    
+    .data-table th, .data-table td {
+        padding: 12px 15px;
+    }
+    
+    .content-wrapper {
+        padding-top: 20px; /* Reduced padding for mobile */
+    }
+}
+
+/* Extra small devices */
+@media (max-width: 480px) {
+    .main-content {
+        padding: 15px;
+    }
+    
+    .panaflex-btn, .tarp-btn {
+        width: 100%;
+        max-width: 280px;
+        height: 60px;
+        font-size: 1.1rem;
+        margin: 5px;
+    }
+    
+    h2 {
+        font-size: 1.75rem;
+        margin-bottom: 1.5rem;
+        position: relative;
+        top: 0;
+    }
+    
+    .button-container {
+        gap: 20px;
+    }
+    
+    .content-wrapper {
+        padding-top: 15px;
+    }
+}
+
+/* Fix for potential button text alignment */
+.panaflex-btn, .tarp-btn {
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Ensure buttons are accessible */
+.panaflex-btn:focus, .tarp-btn:focus {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* Fix for table responsiveness */
+@media (max-width: 768px) {
+    .data-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+/* Signage options container */
+.signage-options {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+    margin-top: 40px; /* Increased margin for better spacing */
+}
+
+/* Individual signage item */
+.signage-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    width: 400px; /* Increased width for larger images */
+}
+
+/* Signage images - LARGER SIZE */
+.signage-image {
+    width: 100%;
+    height: 300px; /* Increased height for larger images */
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 3px solid #fff;
+}
+
+.signage-image:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Updated button positioning */
+.panaflex-btn, .tarp-btn {
+    margin: 0; /* Remove previous margins since we're using gap in parent */
+}
+
+/* Responsive adjustments for signage options */
+@media (max-width: 768px) {
+    .signage-options {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+    
+    .signage-item {
+        width: 320px; /* Adjusted for mobile */
+    }
+    
+    .signage-image {
+        height: 220px; /* Adjusted for mobile */
+    }
+}
+
+@media (max-width: 480px) {
+    .signage-options {
+        gap: 30px;
+    }
+    
+    .signage-item {
+        width: 100%;
+        max-width: 280px;
+    }
+    
+    .signage-image {
+        height: 180px; /* Adjusted for mobile */
+    }
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customize Your Project</title>
+  <link rel="stylesheet" href="order-type.css">
+</head>
+<body>
+  <nav class="menu-tab">
+    <ul>
+      <li>
+        <a href="Customer-Profile.html">
+          <img src="profile.png" alt="Profile" class="menu-icon"><br><br>
+          View Profile
+        </a>
+      </li>
+      <li><a href="customer-dashboard.html" class="menu-link">Dashboard</a></li>>
+      <li><a href="index.html" class="menu-link logout">Log out</a></li>
+    </ul>
+  </nav>
+
+  <main class="main-content">
+    <div class="content-wrapper">
+      <h2>Choose a signage type</h2>
+      
+      <div class="signage-options">
+        <div class="signage-item">
+          <img src="signages/panaflexSignage.jpeg" alt="Panaflex Signage" class="signage-image">
+          <button class="panaflex-btn" onclick="window.location.href='panaflex-custom.html'">Panaflex Signage</button>
+        </div>
+        
+        <div class="signage-item">
+          <img src="signages/tarpaulinSignage.jpg" alt="Tarpaulin Signage" class="signage-image">
+          <button class="tarp-btn" onclick="window.location.href='tarp-custom.html'">Tarpaulin Signage</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

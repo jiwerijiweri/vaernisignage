@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panaflex Signage Customization</title>
+  <link rel="stylesheet" href="panaflex-custom.css" />
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <nav class="menu-tab">
+    <ul>
+      <li>
+        <a href="Customer-Profile.html">
+          <img src="profile.png" alt="Profile" class="menu-icon" /><br><br>
+          View Profile
+        </a>
+      </li>
+      <li><a href="customer-dashboard.html">Dashboard</a></li>
+      <li><a href="index.html">Log out</a></li>
+    </ul>
+  </nav>
+
+  <div class="main-content">
+    <div class="customization-container">
+      <h2>Customize your design</h2>
+      
+      <div class="content-wrapper">
+        <div class="viewer-section">
+          <div id="viewer-container"></div>
+        </div>
+        
+        <div class="controls-section">
+          <!-- View Controls Removed -->
+          
+          <!-- Shape Customization -->
+          <div class="control-group">
+            <h3><i class="fas fa-shapes"></i> Shape Customization</h3>
+            <div class="button-group">
+              <button id="add-square" class="control-btn">
+                <i class="fas fa-square"></i> Add Square
+              </button>
+              <button id="add-circle" class="control-btn">
+                <i class="fas fa-circle"></i> Add Circle
+              </button>
+              <button id="clear-scene" class="control-btn">
+                <i class="fas fa-trash"></i> Clear Scene
+              </button>
+            </div>
+            <div class="slider-container">
+              <label for="shape-color">
+                <i class="fas fa-palette"></i> Shape Color
+                <span id="shape-color-value">#007bff</span>
+              </label>
+              <div class="color-picker-container">
+                <input type="color" id="shape-color" value="#007bff" class="color-picker">
+              </div>
+            </div>
+            
+            <div class="slider-container">
+              <label>
+                <i class="fas fa-ruler-horizontal"></i> Width: 
+                <span id="shape-width-value" class="slider-value">1.0</span> ft
+              </label>
+              <input id="shape-width" type="range" min="0.5" max="10" step="0.1" value="1" class="slider">
+            </div>
+            
+            <div class="slider-container">
+              <label>
+                <i class="fas fa-ruler-vertical"></i> Height: 
+                <span id="shape-height-value" class="slider-value">1.0</span> ft
+              </label>
+              <input id="shape-height" type="range" min="0.5" max="10" step="0.1" value="1" class="slider">
+            </div>
+          </div>
+
+          <!-- Image Customization -->
+          <div class="control-group">
+            <h3><i class="fas fa-image"></i> Image Customization</h3>
+            <div class="button-group">
+              <input type="file" id="image-upload" accept="image/*" class="file-input">
+              <button id="upload-image" class="control-btn">
+                <i class="fas fa-upload"></i> Upload Image
+              </button>
+              <button id="crop-image" class="control-btn">
+                <i class="fas fa-crop"></i> Crop Image
+              </button>
+            </div>
+            <div class="button-group">
+              <button id="delete-image" class="control-btn">
+                <i class="fas fa-trash"></i> Delete Selected
+              </button>
+              <button id="clear-images" class="control-btn">
+                <i class="fas fa-broom"></i> Clear All Images
+              </button>
+            </div>
+            <div class="slider-container">
+              <label>
+                Image Width: <span id="image-width-value" class="slider-value">1.0</span>
+              </label>
+              <input id="image-width" type="range" min="0.1" max="10" step="0.1" value="1" class="slider">
+            </div>
+            <div class="slider-container">
+              <label>
+                Image Height: <span id="image-height-value" class="slider-value">1.0</span>
+              </label>
+              <input id="image-height" type="range" min="0.1" max="10" step="0.1" value="1" class="slider">
+            </div>
+          </div>
+
+          <!-- Text Customization -->
+          <div class="control-group">
+            <h3><i class="fas fa-font"></i> Text Customization</h3>
+            <div class="button-group text-input-group">
+              <textarea id="text-input" placeholder="Enter text (Ctrl+Enter for new line)" rows="4" class="text-input"></textarea>
+              <button id="add-text" class="control-btn">
+                <i class="fas fa-plus"></i> Add Text
+              </button>
+            </div>
+            <div class="button-group">
+              <button id="delete-text" class="control-btn">
+                <i class="fas fa-trash"></i> Delete Selected
+              </button>
+              <button id="clear-text" class="control-btn">
+                <i class="fas fa-broom"></i> Clear All Text
+              </button>
+            </div>
+            
+            <!-- Font Family -->
+            <div class="dropdown-container">
+              <label for="font-family">
+                <i class="fas fa-font"></i> Font Family
+              </label>
+              <select id="font-family" class="font-family-dropdown">
+                <option value="helvetiker">Helvetica (Default)</option>
+                <option value="optimer">Optimer (Bold)</option>
+                <option value="gentilis">Gentilis (Serif)</option>
+                <option value="droid sans">Droid Sans (Clean)</option>
+                <option value="droid serif">Droid Serif (Formal)</option>
+                <option value="opensans">Open Sans (Modern)</option>
+                <option value="robotothin">Roboto Thin (Light)</option>
+              </select>
+            </div>
+            
+            <!-- Font Size -->
+            <div class="dropdown-container">
+              <label for="font-size">
+                <i class="fas fa-text-height"></i> Font Size
+              </label>
+              <select id="font-size" class="font-size-dropdown">
+                <option value="8">8 pt (Extra Small)</option>
+                <option value="10">10 pt (Very Small)</option>
+                <option value="12">12 pt (Small)</option>
+                <option value="14">14 pt (Regular)</option>
+                <option value="16">16 pt (Medium)</option>
+                <option value="18">18 pt (Large)</option>
+                <option value="24" selected>24 pt (Default)</option>
+                <option value="32">32 pt (Extra Large)</option>
+                <option value="48">48 pt (XX Large)</option>
+                <option value="64">64 pt (Huge)</option>
+              </select>
+            </div>
+            
+            <!-- Font Color -->
+            <div class="slider-container">
+              <label for="font-color">
+                <i class="fas fa-palette"></i> Font Color
+                <span id="font-color-value">#ffffff</span>
+              </label>
+              <div class="color-picker-container">
+                <input type="color" id="font-color" value="#ffffff" class="color-picker">
+              </div>
+            </div>
+
+            <!-- Text Position -->
+            <div class="text-position-container">
+              <h4><i class="fas fa-arrows-alt"></i> Text Position</h4>
+              <div class="slider-container">
+                <label>
+                  X Position: <span id="text-pos-x-value" class="slider-value">0.0</span>
+                </label>
+                <input id="text-pos-x" type="range" min="-10" max="10" step="0.1" value="0" class="slider">
+              </div>
+              <div class="slider-container">
+                <label>
+                  Y Position: <span id="text-pos-y-value" class="slider-value">1.0</span>
+                </label>
+                <input id="text-pos-y" type="range" min="-10" max="10" step="0.1" value="1" class="slider">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Action Buttons -->
+      <div class="action-section">
+        <button class="action-btn primary" id="generate-quotation">
+          <i class="fas fa-file-invoice-dollar"></i> Generate Quotation
+        </button>
+        <button class="action-btn secondary" id="save-design">
+          <i class="fas fa-save"></i> Save Design
+        </button>
+        <button class="action-btn secondary" id="reset-design">
+          <i class="fas fa-redo"></i> Reset Design
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/geometries/TextGeometry.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/controls/DragControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/utils/FontLoader.js"></script>
+
+  <!-- Your Custom Script -->
+  <script src="scriptCustomize.js"></script>
+
+  <script>
+    // Add event listeners after DOM loads
+    document.addEventListener('DOMContentLoaded', function() {
+      // Image upload button
+      const uploadImageBtn = document.getElementById('upload-image');
+      const imageUploadInput = document.getElementById('image-upload');
+      
+      if (uploadImageBtn && imageUploadInput) {
+        uploadImageBtn.addEventListener('click', function() {
+          imageUploadInput.click();
+        });
+      }
+      
+      // Color picker value display
+      const shapeColorPicker = document.getElementById('shape-color');
+      const shapeColorValue = document.getElementById('shape-color-value');
+      const fontColorPicker = document.getElementById('font-color');
+      const fontColorValue = document.getElementById('font-color-value');
+      
+      if (shapeColorPicker && shapeColorValue) {
+        shapeColorPicker.addEventListener('input', function() {
+          shapeColorValue.textContent = this.value;
+        });
+      }
+      
+      if (fontColorPicker && fontColorValue) {
+        fontColorPicker.addEventListener('input', function() {
+          fontColorValue.textContent = this.value;
+        });
+      }
+      
+      // Update position value displays
+      const textPosX = document.getElementById('text-pos-x');
+      const textPosXValue = document.getElementById('text-pos-x-value');
+      const textPosY = document.getElementById('text-pos-y');
+      const textPosYValue = document.getElementById('text-pos-y-value');
+      
+      if (textPosX && textPosXValue) {
+        textPosX.addEventListener('input', function() {
+          textPosXValue.textContent = parseFloat(this.value).toFixed(1);
+        });
+      }
+      
+      if (textPosY && textPosYValue) {
+        textPosY.addEventListener('input', function() {
+          textPosYValue.textContent = parseFloat(this.value).toFixed(1);
+        });
+      }
+      
+      // Add tooltip functionality
+      const tooltipElements = document.querySelectorAll('[title]');
+      tooltipElements.forEach(el => {
+        el.addEventListener('mouseenter', function(e) {
+          const title = this.getAttribute('title');
+          if (title) {
+            const tooltip = document.createElement('div');
+            tooltip.className = 'tooltip';
+            tooltip.textContent = title;
+            document.body.appendChild(tooltip);
+            this._tooltip = tooltip;
+          }
+        });
+        
+        el.addEventListener('mousemove', function(e) {
+          if (this._tooltip) {
+            this._tooltip.style.left = e.pageX + 'px';
+            this._tooltip.style.top = e.pageY + 'px';
+          }
+        });
+        
+        el.addEventListener('mouseleave', function() {
+          if (this._tooltip) {
+            document.body.removeChild(this._tooltip);
+            this._tooltip = null;
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="admin-dashboard.css">
+  <link rel="stylesheet" href="styles/animations.css">
+</head>
+<body>
+  <!-- Sidebar Navigation -->
+  <nav class="menu-tab">
+    <ul>
+      <li>
+        <a href="admin-profile.html">
+          <img src="profile.png" alt="Profile" class="menu-icon"><br><br>
+          View Profile
+        </a>
+      </li>
+      <li><a href="admin-dashboard.html" class="menu-link active">Dashboard</a></li>
+      <li><a href="employee.html" class="menu-link">Employees</a></li>
+      <li><a href="customers.html" class="menu-link">Customers</a></li>
+      <li><a href="inventory.html" class="menu-link">Inventory</a></li>
+      <li><a href="create-employee.html" class="menu-link">Manage Accounts</a></li>
+      <li><a href="index.html" class="menu-link logout">Log out</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Dashboard Content -->
+  <main class="main-content">
+    <div class="dashboard-box">
+      <h2>Dashboard Overview</h2>
+
+      <!-- Review Submission Notice -->
+      <div id="review-notice" class="review-notice">
+        <div class="review-notice-icon">📋</div>
+        <div class="review-notice-content">
+          <strong>Review Submissions Pending</strong>
+          <p>Some orders are review submissions awaiting approval. These orders don't have payments yet and will require customer payment confirmation after approval.</p>
+        </div>
+      </div>
+
+      <!-- Pending Orders Section -->
+      <section class="dashboard-section">
+        <h3>Active Orders <span class="order-count-badge">0</span></h3>
+        <div class="order-filter-tabs">
+        <button class="filter-tab active" data-filter="all">All Orders</button>
+        <button class="filter-tab" data-filter="pending">Pending</button>
+        <button class="filter-tab" data-filter="review">Review Submissions</button>
+        <button class="filter-tab" data-filter="completed">Completed</button>
+      </div>
+        <div class="table-wrapper">
+          <table class="uniform-table">
+            <thead>
+              <tr>
+                <!-- Removed the empty <th> column -->
+                <th>Project Type</th>
+                <th>Quantity</th>
+                <th>Unit</th>
+                <th>Total Price</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="pending-orders">
+              <!-- Data filled by admin-dashboard.js -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="admin-dashboard.js" type="module"></script>
+</body>
+</html>
